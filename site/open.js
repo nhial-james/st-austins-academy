@@ -4,7 +4,7 @@ const bot=navigator.webdriver||/bot|crawl|spider|scrap|headless|GPT|Claude|anthr
 if(bot){s.textContent="Automated tools are not allowed to open or copy this preview.";return}
 if(!("DecompressionStream" in window)){s.textContent="Please update your browser, or open this link in Chrome.";return}
 const get=async(q,n=3)=>{try{const x=await fetch(q);if(!x.ok)throw 0;return new Uint8Array(await x.arrayBuffer())}catch(e){if(n<1)throw e;await new Promise(z=>setTimeout(z,700));return get(q,n-1)}};
-const m=u("ou4+B4nUWhs+QOsFlGutd0OqZmarP41P1mwsYH5Mp2A="),x=u("lUXdo4kBdSbmUIIX1lcwns2DS5ntIIbdvbNgrvEkUEo="),key=crypto.subtle.importKey("raw",x.map((v,i)=>v^m[i]),"AES-GCM",false,["decrypt"]);
+const m=u("w6LRDnlKeIRNXPIfkmZFd74AHZy2i9nCSZ0KjVAQl1Y="),x=u("QT02iy5ZBEcGx31/CzO3c9yGVL9uxwFTPAK1M2oSa0o="),key=crypto.subtle.importKey("raw",x.map((v,i)=>v^m[i]),"AES-GCM",false,["decrypt"]);
 const dec=async d=>crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},await key,d.slice(12));
 const txt=async d=>new Response(new Blob([await dec(d)]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
 const C={},pic=n=>C[n]||(C[n]=get(r+"i/"+n+".bin").then(dec).then(d=>URL.createObjectURL(new Blob([d],{type:"image/webp"}))).catch(e=>{delete C[n];throw e}));
